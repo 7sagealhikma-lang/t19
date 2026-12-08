@@ -1,0 +1,930 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech19 | Creative design studio </title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+            /* CSS VARIABLES - GLASSMORPHISM THEME */
+     :root {
+            --glass-bg: rgba(15, 23, 42, 0.4);
+            --glass-border: rgba(255, 255, 255, 0.15);
+            --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            --neon-pink: #ff2d75;
+            --neon-green: #39ff14;
+            --tech-gold: #fbbf24;
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.7);
+        }
+        [data-theme="light"] {
+            --glass-bg: rgba(255, 255, 255, 0.3);
+            --glass-border: rgba(255, 255, 255, 0.5);
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+        }
+        [data-theme="gold"] {
+            --glass-bg: rgba(255, 215, 0, 0.3);
+            --glass-border: rgba(255, 215, 0, 0.5);
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --glass-shadow: 0 8px 32px 0 rgba(255, 215, 0, 0.15);
+        }
+        [data-theme="dark"] {
+            --glass-bg: rgba(15, 23, 42, 0.4);
+            --glass-border: rgba(255, 255, 255, 0.15);
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.7);
+            --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: url('all2.jpg') center / cover no-repeat fixed;
+            color: var(--text-primary); 
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+         /* Animated Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(255,45,117,0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(57,255,20,0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: rgba(255,255,255,0.1); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: var(--neon-pink); border-radius: 10px; }
+
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+            z-index: 1999;
+            display: none;
+        }
+        
+        .sidebar-overlay.active { display: block; }
+        
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -400px;
+            width: 250px;
+            max-width: 400px;
+            height: 100vh;
+            border-right: 2px solid var(--glass-border);
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            z-index: 2000;
+            transition: left 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        
+        .sidebar.active { 
+            left: 0; 
+        }
+
+        .sidebar-header {
+            padding: 12px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--glass-border);
+            margin: 0 5px;
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+
+        .sidebar-logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--neon-pink), var(--neon-green));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1rem;
+            color: #0f0c29;
+            box-shadow: 0 0 15px rgba(57,255,20,0.5);
+        }
+        
+        .sidebar-logo-text {
+            font-size: 1rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--neon-pink), var(--neon-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .close-sidebar {
+            background: transparent;
+            border: none;
+            color: var(--neon-pink);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .close-sidebar:hover {
+            color: var(--neon-green);
+            transform: rotate(90deg);
+        }
+        .sidebar-menu-item {
+            padding: 12px 15px;
+            margin-bottom: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 500;
+            backdrop-filter: blur(10px);
+            border: 1px solid transparent;
+        }
+
+        .sidebar-menu-item:hover {
+            background: rgba(255, 45, 117, 0.2);
+            transform: translateX(5px);
+            border-color: var(--neon-green);
+            box-shadow: 0 0 20px rgba(57, 255, 20, 0.2);
+        }
+
+        .sidebar-menu-item i {
+            font-size: 1.2rem;
+            color: var(--neon-pink);
+            width: 20px;        /* Keeps all text labels aligned vertically even when icons have different widths */
+            text-align: center;
+        }
+         .fullscreen-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(15px);
+            z-index: 3000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .fullscreen-modal.active { display: flex; animation: fadeIn 0.3s ease-out; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .modal-view-container {
+        width: 90%;
+        max-width: 1000px;
+        height: 85vh;
+        max-height: 850px;
+        background: var(--glass-bg);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-radius: 30px;
+        overflow-y: auto;
+        position: relative;
+        box-shadow: var(--glass-shadow);
+        border: 1px solid var(--glass-border);
+        animation: slideUp 0.4s ease-out;
+        }
+
+        
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .modal-view-container::-webkit-scrollbar { width: 6px; }
+        .modal-view-container::-webkit-scrollbar-track { background: rgba(255,255,255,0.1); border-radius: 10px; }
+        .modal-view-container::-webkit-scrollbar-thumb { background: var(--neon-pink); border-radius: 10px; }
+        
+        .modal-close-btn {
+            position: sticky;
+            float: right;
+            top: 20px;
+            right: 20px;
+            width: 45px;
+            height: 45px;
+            background: rgba(255,45,117,0.2);
+            border: 1px solid var(--neon-pink);
+            border-radius: 50%;
+            cursor: pointer;
+            color: var(--neon-pink);
+            font-size: 1.3rem;
+            transition: 0.3s;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+        }
+        
+        .modal-close-btn:hover {
+            background: var(--neon-pink);
+            color: white;
+            transform: rotate(90deg);
+        }
+        
+        .modal-content-inner { padding: 50px 60px; }
+        .modal-title { font-size: 2.5rem; margin-bottom: 30px; text-align: center; background: linear-gradient(135deg, var(--neon-pink), var(--neon-green)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        
+        /* GLASS FORM CONTROLS */
+        .modal-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+        .modal-form-group { margin-bottom: 20px; }
+        .modal-form-group label { display: block; margin-bottom: 8px; font-weight: 500; color: var(--text-primary); }
+        .modal-form-control {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+        .modal-form-control:focus { outline: none; border-color: var(--neon-pink); box-shadow: 0 0 15px rgba(255,45,117,0.3); }
+        textarea.modal-form-control { min-height: 100px; resize: vertical; }
+        
+ /* GLASS NAVIGATION */
+        nav { 
+            padding: 12px 24px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            position: sticky; 
+            top: 10px; 
+            margin: 0 20px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border-radius: 50px;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            z-index: 900; 
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .logo { 
+    font-weight: 800; 
+    font-size: 1.8rem; 
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-img {
+    height: 45px;
+    width: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 0 8px rgba(255, 45, 117, 0.5));
+    transition: transform 0.3s ease;
+}
+
+.logo:hover .logo-img {
+    transform: scale(1.08);
+}
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: 0.3s;
+            font-weight: 200;
+            cursor: pointer;
+            padding: 8px 16px;
+            border-radius: 5px;
+        }
+
+        .nav-links a:hover { background: rgba(164, 255, 45, 0.2); color: var(--neon-pink); }
+        
+        .theme-toggle {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            padding: 8px 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--neon-green);
+            box-shadow: 0 0 15px rgba(57, 255, 20, 0.25);
+        }
+        
+/* GLASS HERO SECTION */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 30px 20px 10px;
+}
+
+.hero-content {
+    width: 100%;
+    max-width: 800px;
+    height: 280px;
+    padding: 0;
+    background: var(--glass-bg) url('bg.png') center / contain no-repeat;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 30px;
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+}
+
+.paparazi {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin: 10px 20px 40px;
+}
+
+.paparazi p {
+    width: 100%;
+    max-width: 800px;
+    font-size: 1rem;
+    line-height: 1.6;
+    padding: 1.25rem 1.5rem;
+    color: var(--text-primary);
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    margin: 0.5rem 0 1.25rem;
+    border-radius: 24px;
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+}
+
+.paparazi button {
+    padding: 12px 30px;
+    margin: 0;
+}
+        
+         /* GLASS CONTAINER & CARDS */
+        .container { max-width: 1200px; margin: 0 auto; padding: 60px 20px; }
+        
+        .section-title { text-align: center; margin-bottom: 50px; font-size: 2.5rem; font-weight: 700; background: linear-gradient(135deg, var(--neon-pink), var(--neon-green)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .service-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            padding: 35px 30px;
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            transition: 0.4s;
+            cursor: pointer;
+            box-shadow: var(--glass-shadow);
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--neon-pink);
+            box-shadow: 0 0 30px rgba(255,45,117,0.3);
+        }
+        .service-icon { font-size: 2.5rem; color: var(--neon-pink); margin-bottom: 20px; }
+        .service-card h3 { color: var(--neon-green); margin-bottom: 15px; }
+        .service-card p { color: var(--text-primery); line-height: 1.6; }
+
+        /* GLASS BLOG CARDS */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        .blog-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: 0.3s;
+            cursor: pointer;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+        }
+        .blog-card:hover { transform: translateY(-5px); border-color: var(--neon-green); }
+        .blog-image { height: 200px; background-size: cover; background-position: center; }
+        .blog-content { padding: 20px; }
+        .blog-date { color: var(--neon-pink); font-size: 0.8rem; margin-bottom: 10px; display: block; }
+        .blog-title { font-size: 1.2rem; margin-bottom: 10px; color: var(--text-primary); }
+        .blog-excerpt { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5; }
+
+        /* GLASS STATS */
+        .stats-section { max-width: 1160px;width: calc(100% - 40px); margin: 40px auto; padding: 60px 20px; margin: 20px; background: var(--glass-bg); backdrop-filter: blur(20px); border-radius: 30px; border: 1px solid var(--glass-border); }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .stat-item h3 { font-size: 2.5rem; color: var(--neon-green); font-weight: 800; }
+        .stat-item p { color: var(--text-secondary); margin-top: 10px; }
+         /* GLASS WHATSAPP */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.45);
+            transition: 0.3s;
+            z-index: 1000;
+        }
+        .whatsapp-float:hover { transform: scale(1.1); }
+        .whatsapp-float i { font-size: 2rem; color: white; }
+        
+    
+        footer {
+            text-align: center;
+    padding: 30px 20px;
+    margin-top: 40px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid var(--glass-border);
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+/* GLASS BUTTON */
+        .modal-btn {
+            padding: 12px 30px;
+            background: linear-gradient(135deg, var(--neon-pink), var(--neon-green));
+            border: none;
+            border-radius: 50px;
+            color: #0f0c29;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 50px;
+        }
+        .modal-btn:hover { transform: scale(1.05); box-shadow: 0 0 20px rgba(57,255,20,0.4); }
+
+       
+   @media (max-width: 768px) {
+    .modal-content-inner { padding: 65px 20px 30px; }
+    .modal-title { font-size: 1.6rem; }
+    .modal-form-grid { grid-template-columns: 1fr; }
+    .hero { margin: 15px; }
+    .hero-content { width: 100%; height: 180px; padding: 0; }
+    nav { margin: 10px; border-radius: 20px; justify-content: center; }
+    .nav-links { justify-content: center; gap: 0.4rem; }
+}
+
+    </style>
+  </head>
+  <body>
+    <!-- Sidebar -->
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <div class="sidebar-logo-icon">T19</div>
+          <div class="sidebar-logo-text">CREATIVE DESIGN</div>
+        </div>
+        <button type="button" class="close-sidebar" onclick="closeSidebar()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="sidebar-content">
+        <div class="sidebar-menu-item" onclick="openModalView('dashboard')">
+          <i class="fas fa-home"></i>
+          <span>Dashboard</span>
+        </div>
+        <div class="sidebar-menu-item" onclick="openModalView('services')">
+          <i class="fas fa-cogs"></i>
+          <span>Services</span>
+        </div>
+        <div class="sidebar-menu-item" onclick="openModalView('blog')">
+          <i class="fas fa-newspaper"></i>
+          <span>Blog</span>
+        </div>
+        <div class="sidebar-menu-item" onclick="openModalView('contact')">
+          <i class="fas fa-envelope"></i>
+          <span>Contact</span>
+        </div>
+        <div class="sidebar-menu-item" onclick="openModalView('portfolio')">
+          <i class="fas fa-briefcase"></i>
+          <span>Portfolio</span>
+        </div>
+        <div class="sidebar-menu-item" onclick="openModalView('booking')">
+          <i class="fas fa-calendar-check"></i>
+          <span>Book Consultation</span>
+        </div>
+      </div>
+    </div>
+    <!-- Full Screen Modal Container -->
+    <div class="fullscreen-modal" id="fullscreenModal">
+      <div class="modal-view-container">
+        <button class="modal-close-btn" onclick="closeModalView()">
+          <i class="fas fa-times"></i>
+        </button>
+        <div class="modal-content-inner" id="modalContentInner"></div>
+      </div>
+    </div>
+    <nav>
+      <div class="logo" onclick="openSidebar()">
+        <img src="e.png" alt="Tech19 Logo" class="logo-img">
+        <span>Tech19</span>
+      </div>
+      <ul class="nav-links">
+        <li>
+          <a onclick="openModalView('dashboard')">Home</a>
+        </li>
+        <li>
+          <a onclick="openModalView('services')">Services</a>
+        </li>
+        <li>
+          <a onclick="openModalView('blog')">Blog</a>
+        </li>
+        <li>
+          <a onclick="openModalView('contact')">Contact</a>
+        </li>
+        <li>
+          <a onclick="openModalView('portfolio')">Portfolio</a>
+        </li>
+      </ul>
+      <button type="button" class="theme-toggle" id="themeToggle">
+        <i class="fas fa-moon"></i>
+        Dark/Light
+      </button>
+    </nav>
+    <!-- Hero Section -->
+<section class="hero" id="home">
+  <div class="hero-content"></div>
+</section>
+
+<div class="paparazi">
+  <p>Yusuf Ibrahim &mdash; Professional Web Application Developer delivering cutting-edge digital solutions for businesses across Cape Town and beyond.</p>
+  <button type="button" class="modal-btn" onclick="openModalView('booking')">Book Free Consultation</button>
+</div>
+<!-- Services Section -->
+    <section class="container" id="services">
+      
+      <h2 class="section-title">Professional <span style="-webkit-text-fill-color: var(--neon-green);">Solutions</span></h2>
+      <div class="service-grid">
+        <div class="service-card" style="background-image: url('7.jpg'); background-size: cover;" onclick="openModalView('serviceDetail', 'digital-menu')">
+          <div class="service-icon">
+            <i class="fas fa-qrcode"></i>
+          </div>
+          <h3>Digital Menu Development</h3>
+          <p>QR-based interactive menus for restaurants.</p>
+        </div>
+        <div class="service-card" style="background-image: url('8.jpg'); background-size: cover;" onclick="openModalView('serviceDetail', 'pos')">
+          <div class="service-icon">
+            <i class="fas fa-cash-register"></i>
+          </div>
+          <h3>POS System Development</h3>
+          <p>Custom-built Point of Sale systems.</p>
+        </div>
+        <div class="service-card" style="background-image: url('9.jpg'); background-size: cover;" onclick="openModalView('serviceDetail', 'remote-pos')">
+          <div class="service-icon">
+            <i class="fas fa-globe"></i>
+          </div>
+          <h3>Online Remote POS Control</h3>
+          <p>Control your business from anywhere.</p>
+        </div>
+        <div class="service-card" style="background-image: url('5.jpg'); background-size: cover;" onclick="openModalView('serviceDetail', 'web')">
+          <div class="service-icon">
+            <i class="fas fa-laptop-code"></i>
+          </div>
+          <h3>Web Development</h3>
+          <p>High-end custom websites.</p>
+        </div>
+        <div class="service-card" style="background-image: url('10.jpg'); background-size: cover;" onclick="openModalView('serviceDetail', 'app')">
+          <div class="service-icon">
+            <i class="fas fa-mobile-alt"></i>
+          </div>
+          <h3>App Development</h3>
+          <p>Mobile solutions with UI/UX focus.</p>
+        </div>
+        <div class="service-card" style="background-image: url('11.jpg'); background-size: cover;" onclick="openModalView('serviceDetail', 'cctv')">
+          <div class="service-icon">
+            <i class="fas fa-video"></i>
+          </div>
+          <h3>CCTV &amp; IP Integration</h3>
+          <p>Advanced security surveillance setup.</p>
+        </div>
+      </div>
+    </section>
+    <!-- Blog Section -->
+    <section class="container" id="blog">
+      <h2 class="section-title">
+        Latest
+        <span style="color:var(--neon-green);">Blog Posts</span>
+      </h2>
+      <div class="blog-grid" id="blogGrid">
+        <div class="blog-card" onclick="openModalView('blogDetail', 1)">
+          <div class="blog-image" style="background-image: url('https://images.unsplash.com/photo-1556742031-c6961e8560b0?w=400&amp;h=200&amp;fit=crop')"></div>
+          <div class="blog-content">
+            <span class="blog-date">📅 2024-01-15</span>
+            <h3 class="blog-title">Why Your Business Needs a Custom POS System</h3>
+            <p class="blog-excerpt">A custom POS system can transform your business operations, streamline inventory management, and boo...</p>
+          </div>
+        </div>
+        <div class="blog-card" onclick="openModalView('blogDetail', 2)">
+          <div class="blog-image" style="background-image: url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=400&amp;h=200&amp;fit=crop')"></div>
+          <div class="blog-content">
+            <span class="blog-date">📅 2024-01-20</span>
+            <h3 class="blog-title">The Future of Digital Menus</h3>
+            <p class="blog-excerpt">QR code menus are revolutionizing the restaurant industry, providing contactless ordering and real-t...</p>
+          </div>
+        </div>
+        <div class="blog-card" onclick="openModalView('blogDetail', 3)">
+          <div class="blog-image" style="background-image: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&amp;h=200&amp;fit=crop')"></div>
+          <div class="blog-content">
+            <span class="blog-date">📅 2024-01-25</span>
+            <h3 class="blog-title">5 Web Development Trends in 2024</h3>
+            <p class="blog-excerpt">Stay ahead with these cutting-edge web development trends including AI integration and progressive w...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="stats-section">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <h3 class="counter" data-target="50">0</h3>
+          <p>Projects Completed</p>
+        </div>
+        <div class="stat-item">
+          <h3 class="counter" data-target="30">0</h3>
+          <p>Happy Clients</p>
+        </div>
+        <div class="stat-item">
+          <h3 class="counter" data-target="5">0</h3>
+          <p>Years Experience</p>
+        </div>
+        <div class="stat-item">
+          <h3 class="counter" data-target="24">0</h3>
+          <p>Support Hours</p>
+        </div>
+      </div>
+    </section>
+<div class="whatsapp-float" onclick="window.open('https://wa.me/27628270432?text=Hello%20Tech19%2C%20I%27m%20interested%20in%20your%20services', '_blank')">
+      <i class="fab fa-whatsapp"></i>
+    </div>
+    <footer>© 2024 Tech19 Web &amp; App Development. All Rights Reserved. | Designed by Yusuf Ibrahim</footer>
+    
+    <script>
+
+        // SIDEBAR FUNCTIONS
+        function openSidebar() {
+            document.getElementById('sidebar').classList.add('active');
+            document.getElementById('sidebarOverlay').classList.add('active');
+        }
+        function closeSidebar() {
+            document.getElementById('sidebar').classList.remove('active');
+            document.getElementById('sidebarOverlay').classList.remove('active');
+        }
+        function createNewFile() { showNotification('New file created! You can now start a new project.'); closeSidebar(); }
+
+        // MODAL VIEW FUNCTIONS
+        function openModalView(view, param = null) {
+            const modal = document.getElementById('fullscreenModal');
+            const contentDiv = document.getElementById('modalContentInner');
+            let html = '';
+            switch(view) {
+                case 'dashboard': html = getDashboardContent(); break;
+                case 'services': html = getServicesContent(); break;
+                case 'blog': html = getBlogContent(); break;
+                case 'contact': html = getContactContent(); break;
+                case 'portfolio': html = getPortfolioContent(); break;
+                case 'booking': html = getBookingContent(); break;
+                case 'serviceDetail': html = getServiceDetailContent(param); break;
+                case 'blogDetail': html = getBlogDetailContent(param); break;
+                default: html = getDashboardContent();
+            }
+            contentDiv.innerHTML = html;
+            modal.classList.add('active');
+            closeSidebar();
+        }
+        
+        function closeModalView() { document.getElementById('fullscreenModal').classList.remove('active'); }
+        
+        function getDashboardContent() {
+            return `<h2 class="modal-title"><i class="fas fa-chart-line"></i> Tech19 Dashboard</h2>
+                <div class="modal-form-grid">
+                    <div class="modal-form-group"><label>Total Projects</label><input type="text" class="modal-form-control" value="50+ Completed" readonly></div>
+                    <div class="modal-form-group"><label>Happy Clients</label><input type="text" class="modal-form-control" value="30+ Worldwide" readonly></div>
+                    <div class="modal-form-group"><label>Years Experience</label><input type="text" class="modal-form-control" value="5+ Years" readonly></div>
+                    <div class="modal-form-group"><label>Support Hours</label><input type="text" class="modal-form-control" value="24/7 Available" readonly></div>
+                    <div class="modal-form-group"><label>Current Active Projects</label><input type="text" class="modal-form-control" value="12 Active" readonly></div>
+                    <div class="modal-form-group"><label>Client Satisfaction Rate</label><input type="text" class="modal-form-control" value="98% Satisfaction" readonly></div>
+                </div>
+                <div style="margin-top: 30px; text-align: center;"><button class="modal-btn" onclick="closeModalView()">Close Dashboard</button></div>`;
+        }
+        
+        function getServicesContent() {
+            return `<h2 class="modal-title"><i class="fas fa-cogs"></i> Our Professional Services</h2>
+                <div class="modal-form-grid">
+                    <div class="modal-form-group"><label>Digital Menu Development</label><input type="text" class="modal-form-control" value="Starting at R3500" readonly></div>
+                    <div class="modal-form-group"><label>POS System Development</label><input type="text" class="modal-form-control" value="Starting at R9999" readonly></div>
+                    <div class="modal-form-group"><label>Remote POS Control</label><input type="text" class="modal-form-control" value="Starting at R15,000" readonly></div>
+                    <div class="modal-form-group"><label>Web Development</label><input type="text" class="modal-form-control" value="Starting at R1500" readonly></div>
+                    <div class="modal-form-group"><label>App Development</label><input type="text" class="modal-form-control" value="Starting at R1999" readonly></div>
+                    <div class="modal-form-group"><label>CCTV & IP Integration</label><input type="text" class="modal-form-control" value="Custom Quote" readonly></div>
+                </div>
+                <div style="margin-top: 30px; text-align: center;"><button class="modal-btn" onclick="openModalView('booking')">Request a Quote</button><button class="modal-btn" onclick="closeModalView()" style="background: #666; margin-left:10px;">Close</button></div>`;
+        }
+        
+        function getBlogContent() {
+            let blogs = JSON.parse(localStorage.getItem('tech19_blog') || '[]');
+            if(blogs.length === 0) blogs = [{ id: 1, title: "Why Your Business Needs a Custom POS System", content: "A custom POS system can transform your business operations...", date: "2024-01-15", image: "https://images.unsplash.com/photo-1556742031-c6961e8560b0?w=400&h=200&fit=crop" }];
+            return `<h2 class="modal-title"><i class="fas fa-newspaper"></i> Latest Blog Posts</h2>
+                <div style="display: grid; gap: 20px;">${blogs.map(blog => `<div style="background: rgba(255,255,255,0.05); border-radius: 15px; padding: 20px; cursor: pointer;" onclick="openModalView('blogDetail', ${blog.id})"><div style="display: flex; gap: 20px; flex-wrap: wrap;"><img src="${blog.image}" style="width: 120px; height: 80px; object-fit: cover; border-radius: 10px;"><div><h3 style="color: var(--neon-green);">${blog.title}</h3><p style="color: var(--text-secondary);">${blog.date}</p><p>${blog.content.substring(0, 100)}...</p></div></div></div>`).join('')}</div>
+                <div style="margin-top: 30px; text-align: center;"><button class="modal-btn" onclick="closeModalView()">Close</button></div>`;
+        }
+        
+        function getContactContent() {
+            return `<h2 class="modal-title"><i class="fas fa-envelope"></i> Contact Tech19</h2>
+                <form id="modalContactForm"><div class="modal-form-grid">
+                    <div class="modal-form-group"><label>Your Full Name</label><input type="text" class="modal-form-control" id="modalName" required></div>
+                    <div class="modal-form-group"><label>Email Address</label><input type="email" class="modal-form-control" id="modalEmail" required></div>
+                    <div class="modal-form-group"><label>Phone Number</label><input type="tel" class="modal-form-control" id="modalPhone"></div>
+                    <div class="modal-form-group"><label>Subject</label><input type="text" class="modal-form-control" id="modalSubject" required></div>
+                    <div class="modal-form-group" style="grid-column: 1 / -1;"><label>Your Message</label><textarea class="modal-form-control" id="modalMessage" rows="5" required></textarea></div>
+                </div><div style="text-align: center;"><button type="submit" class="modal-btn">Send Message</button><button type="button" class="modal-btn" onclick="closeModalView()" style="background: #666; margin-left:10px;">Cancel</button></div></form>`;
+        }
+        
+        function getPortfolioContent() {
+            return `<h2 class="modal-title"><i class="fas fa-briefcase"></i> Our Portfolio</h2>
+                <div class="modal-form-grid">
+                    <div class="modal-form-group"><label>E-Commerce Platform</label><input type="text" class="modal-form-control" value="Complete online store - Completed 2024" readonly></div>
+                    <div class="modal-form-group"><label>Restaurant POS System</label><input type="text" class="modal-form-control" value="Custom POS - Completed 2023" readonly></div>
+                    <div class="modal-form-group"><label>Bilal Mosque Website</label><input type="text" class="modal-form-control" value="Community portal - Completed 2024" readonly></div>
+                    <div class="modal-form-group"><label>Digital Menu System</label><input type="text" class="modal-form-control" value="QR code menu - Completed 2024" readonly></div>
+                </div>
+                <div style="margin-top: 30px; text-align: center;"><button class="modal-btn" onclick="openModalView('booking')">Start Your Project</button><button class="modal-btn" onclick="closeModalView()" style="background: #666; margin-left:10px;">Close</button></div>`;
+        }
+        
+        function getBookingContent() {
+            return `<h2 class="modal-title"><i class="fas fa-calendar-check"></i> Book a Consultation</h2>
+                <form id="modalBookingForm"><div class="modal-form-grid">
+                    <div class="modal-form-group"><label>Full Name</label><input type="text" class="modal-form-control" id="bookName" required></div>
+                    <div class="modal-form-group"><label>Email Address</label><input type="email" class="modal-form-control" id="bookEmail" required></div>
+                    <div class="modal-form-group"><label>Phone Number</label><input type="tel" class="modal-form-control" id="bookPhone" required></div>
+                    <div class="modal-form-group"><label>Preferred Date</label><input type="date" class="modal-form-control" id="bookDate" required></div>
+                    <div class="modal-form-group"><label>Service Needed</label><select class="modal-form-control" id="bookService"><option>Web Development</option><option>POS System</option><option>Digital Menu</option><option>App Development</option></select></div>
+                    <div class="modal-form-group" style="grid-column: 1 / -1;"><label>Additional Notes</label><textarea class="modal-form-control" id="bookNotes" rows="3"></textarea></div>
+                </div><div style="text-align: center;"><button type="submit" class="modal-btn">Book Consultation</button><button type="button" class="modal-btn" onclick="closeModalView()" style="background: #666; margin-left:10px;">Cancel</button></div></form>`;
+        }
+        
+        function getServiceDetailContent(service) {
+            const services = {
+                'digital-menu': { title: 'Digital Menu Development', price: 'R3500', features: 'QR Code Generation, Real-time Updates, Multi-language Support' },
+                'pos': { title: 'POS System Development', price: 'R9999', features: 'Inventory Management, Sales Reports, Employee Management' },
+                'remote-pos': { title: 'Remote POS Control', price: 'R15,000', features: 'Remote Monitoring, Cloud Backup, Multi-branch Support' },
+                'web': { title: 'Web Development', price: 'R1500', features: 'Responsive Design, SEO Optimized, CMS Integration' },
+                'app': { title: 'App Development', price: 'R1999', features: 'iOS & Android, Push Notifications, Offline Mode' },
+                'cctv': { title: 'CCTV Integration', price: 'Custom Quote', features: 'HD Cameras, Remote Access, Motion Detection' }
+            };
+            const s = services[service] || services['web'];
+            return `<h2 class="modal-title">${s.title}</h2><div class="modal-form-grid"><div class="modal-form-group"><label>Starting Price</label><input type="text" class="modal-form-control" value="${s.price}" readonly></div><div class="modal-form-group" style="grid-column: 1 / -1;"><label>Key Features</label><textarea class="modal-form-control" rows="3" readonly>${s.features}</textarea></div></div><div style="margin-top: 30px; text-align: center;"><button class="modal-btn" onclick="openModalView('booking')">Request This Service</button><button class="modal-btn" onclick="closeModalView()" style="background: #666; margin-left:10px;">Close</button></div>`;
+        }
+        
+        function getBlogDetailContent(id) {
+            let blogs = JSON.parse(localStorage.getItem('tech19_blog') || '[]');
+            const blog = blogs.find(b => b.id == id) || { title: 'Blog Post', content: 'Content here', date: '2024', image: '' };
+            return `<h2 class="modal-title">${blog.title}</h2><div style="margin-bottom:20px;"><img src="${blog.image}" style="width:100%; max-height:300px; object-fit:cover; border-radius:15px;"></div><p style="color:var(--neon-pink); margin-bottom:20px;">📅 ${blog.date}</p><p style="line-height:1.8;">${blog.content}</p><div style="margin-top:30px; text-align:center;"><button class="modal-btn" onclick="openModalView('booking')">Discuss This Topic</button><button class="modal-btn" onclick="closeModalView()" style="background:#666; margin-left:10px;">Close</button></div>`;
+        }
+        
+        // Form submissions
+        document.addEventListener('submit', function(e) {
+            if(e.target.id === 'modalContactForm' || e.target.id === 'modalBookingForm') {
+                e.preventDefault();
+                showNotification('Thank you! We will contact you soon.');
+                closeModalView();
+            }
+        });
+        
+        function showNotification(msg) {
+            let notif = document.getElementById('notification');
+            if(!notif) {
+                notif = document.createElement('div');
+                notif.id = 'notification';
+                notif.style.cssText = 'position:fixed;top:100px;right:20px;background:linear-gradient(135deg,#ff2d75,#39ff14);color:#0f0c29;padding:15px 25px;border-radius:10px;z-index:4000;transform:translateX(400px);transition:0.3s;font-weight:bold;';
+                document.body.appendChild(notif);
+            }
+            notif.textContent = msg;
+            notif.classList.add('show');
+            notif.style.transform = 'translateX(0)';
+            setTimeout(() => { notif.style.transform = 'translateX(400px)'; }, 3000);
+        }
+        
+        // Counter Animation
+        const counters = document.querySelectorAll('.counter');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    const counter = entry.target;
+                    const target = parseInt(counter.getAttribute('data-target'));
+                    let count = 0;
+                    const updateCount = () => {
+                        const increment = target / 200;
+                        if(count < target) { count = Math.ceil(count + increment); counter.innerText = count; setTimeout(updateCount, 20); }
+                        else counter.innerText = target;
+                    };
+                    updateCount();
+                    observer.unobserve(counter);
+                }
+            });
+        }, { threshold: 0.5 });
+        counters.forEach(c => observer.observe(c));
+        
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        let currentTheme = localStorage.getItem('tech19_theme') || 'dark';
+        if(currentTheme === 'light') document.documentElement.setAttribute('data-theme', 'light');
+        themeToggle.addEventListener('click', () => {
+            if(document.documentElement.getAttribute('data-theme') === 'light') {
+                document.documentElement.removeAttribute('data-theme');
+                localStorage.setItem('tech19_theme', 'dark');
+            } else {
+                document.documentElement.setAttribute('data-theme', 'light');
+                localStorage.setItem('tech19_theme', 'light');
+            }
+        });
+        
+        // Display blogs on main page
+        function displayMainBlogs() {
+            let blogPosts = JSON.parse(localStorage.getItem('tech19_blog') || '[]');
+            if(blogPosts.length === 0) {
+                blogPosts = [
+                    { id: 1, title: "Why Your Business Needs a Custom POS System", content: "A custom POS system can transform your business operations, streamline inventory management, and boost sales efficiency.", date: "2024-01-15", image: "https://images.unsplash.com/photo-1556742031-c6961e8560b0?w=400&h=200&fit=crop" },
+                    { id: 2, title: "The Future of Digital Menus", content: "QR code menus are revolutionizing the restaurant industry, providing contactless ordering and real-time updates.", date: "2024-01-20", image: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=400&h=200&fit=crop" },
+                    { id: 3, title: "5 Web Development Trends in 2024", content: "Stay ahead with these cutting-edge web development trends including AI integration and progressive web apps.", date: "2024-01-25", image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=200&fit=crop" }
+                ];
+                localStorage.setItem('tech19_blog', JSON.stringify(blogPosts));
+            }
+            const grid = document.getElementById('blogGrid');
+            if(grid) {
+                grid.innerHTML = blogPosts.map(post => `
+                    <div class="blog-card" onclick="openModalView('blogDetail', ${post.id})">
+                        <div class="blog-image" style="background-image: url('${post.image}')"></div>
+                        <div class="blog-content">
+                            <span class="blog-date">📅 ${post.date}</span>
+                            <h3 class="blog-title">${post.title}</h3>
+                            <p class="blog-excerpt">${post.content.substring(0, 100)}...</p>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+        
+        displayMainBlogs();
+        console.log("Tech19 Glassmorphism System Loaded | All components have glass effect");
+   
+    </script>
+  </body>
+</html>
