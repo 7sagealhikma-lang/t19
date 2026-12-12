@@ -809,16 +809,56 @@
         }
         
         function getBookingContent() {
-            return `<h2 class="modal-title"><i class="fas fa-calendar-check"></i> Book a Consultation</h2>
-                <form id="modalBookingForm"><div class="modal-form-grid">
-                    <div class="modal-form-group"><label>Full Name</label><input type="text" class="modal-form-control" id="bookName" required></div>
-                    <div class="modal-form-group"><label>Email Address</label><input type="email" class="modal-form-control" id="bookEmail" required></div>
-                    <div class="modal-form-group"><label>Phone Number</label><input type="tel" class="modal-form-control" id="bookPhone" required></div>
-                    <div class="modal-form-group"><label>Preferred Date</label><input type="date" class="modal-form-control" id="bookDate" required></div>
-                    <div class="modal-form-group"><label>Service Needed</label><select class="modal-form-control" id="bookService"><option>Web Development</option><option>POS System</option><option>Digital Menu</option><option>App Development</option></select></div>
-                    <div class="modal-form-group" style="grid-column: 1 / -1;"><label>Additional Notes</label><textarea class="modal-form-control" id="bookNotes" rows="3"></textarea></div>
-                </div><div style="text-align: center;"><button type="submit" class="modal-btn">Book Consultation</button><button type="button" class="modal-btn" onclick="closeModalView()" style="background: #666; margin-left:10px;">Cancel</button></div></form>`;
+    return `<h2 class="modal-title"><i class="fas fa-calendar-check"></i> Book a Consultation</h2>
+        <form id="modalBookingForm" onsubmit="sendBookingToWhatsApp(event)">
+            <div class="modal-form-grid">
+                <div class="modal-form-group"><label>Full Name</label><input type="text" class="modal-form-control" id="bookName" required></div>
+                <div class="modal-form-group"><label>Email Address</label><input type="email" class="modal-form-control" id="bookEmail" required></div>
+                <div class="modal-form-group"><label>Phone Number</label><input type="tel" class="modal-form-control" id="bookPhone" required></div>
+                <div class="modal-form-group"><label>Preferred Date</label><input type="date" class="modal-form-control" id="bookDate" required></div>
+                <div class="modal-form-group"><label>Service Needed</label><select class="modal-form-control" id="bookService"><option>Web Development</option><option>POS System</option><option>Digital Menu</option><option>App Development</option></select></div>
+                <div class="modal-form-group" style="grid-column: 1 / -1;"><label>Additional Notes</label><textarea class="modal-form-control" id="bookNotes" rows="3"></textarea></div>
+            </div>
+            <div style="text-align: center;">
+                <button type="submit" class="modal-btn">Book Consultation</button>
+                <button type="button" class="modal-btn" onclick="closeModal()" style="background: #666; margin-left:10px;">Cancel</button>
+            </div>
+        </form>`;
         }
+      function sendBookingToWhatsApp(event) {
+    // 1. Stop the page from refreshing when the form submits
+    event.preventDefault();
+
+    // 2. Grab the values from the inputs
+    const name = document.getElementById('bookName').value;
+    const email = document.getElementById('bookEmail').value;
+    const phone = document.getElementById('bookPhone').value;
+    const date = document.getElementById('bookDate').value;
+    const service = document.getElementById('bookService').value;
+    const notes = document.getElementById('bookNotes').value || 'None';
+
+    // 3. Format the WhatsApp message nicely
+    const message = `*New Consultation Booking - Tech19*\n\n` +
+                    `*Name:* ${name}\n` +
+                    `*Email:* ${email}\n` +
+                    `*Phone:* ${phone}\n` +
+                    `*Preferred Date:* ${date}\n` +
+                    `*Service:* ${service}\n` +
+                    `*Notes:* ${notes}`;
+
+    // 4. Encode the message for a URL and open WhatsApp
+    const whatsappNumber = '27628270432';
+    const whatsappURL = `https://wa.me{whatsappNumber}?text=${encodeURIComponent(message)}`;
+    
+    window.open(whatsappURL, '_blank');
+
+    // 5. Optional: Close the modal after sending (use your actual close function name)
+    if (typeof closeModal === 'function') {
+        closeModal();
+    }
+}
+
+
         
         function getServiceDetailContent(service) {
             const services = {
