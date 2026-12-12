@@ -848,9 +848,9 @@
 
     // 4. Encode the message for a URL and open WhatsApp
     const whatsappNumber = '27628270432';
-    const whatsappURL = `https://wa.me{whatsappNumber}?text=${encodeURIComponent(message)}`;
-    
-    window.open(whatsappURL, '_blank');
+const whatsappURL = 'https://wa.me' + whatsappNumber + '?text=' + encodeURIComponent(message);
+
+window.location.href = whatsappURL;
 
     // 5. Optional: Close the modal after sending (use your actual close function name)
     if (typeof closeModal === 'function') {
