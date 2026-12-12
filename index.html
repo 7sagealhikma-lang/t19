@@ -825,39 +825,36 @@
             </div>
         </form>`;
         }
+
       function sendBookingToWhatsApp(event) {
-    // 1. Stop the page from refreshing when the form submits
-    event.preventDefault();
+            event.preventDefault();
 
-    // 2. Grab the values from the inputs
-    const name = document.getElementById('bookName').value;
-    const email = document.getElementById('bookEmail').value;
-    const phone = document.getElementById('bookPhone').value;
-    const date = document.getElementById('bookDate').value;
-    const service = document.getElementById('bookService').value;
-    const notes = document.getElementById('bookNotes').value || 'None';
+            const name = document.getElementById('bookName').value;
+            const email = document.getElementById('bookEmail').value;
+            const phone = document.getElementById('bookPhone').value;
+            const date = document.getElementById('bookDate').value;
+            const service = document.getElementById('bookService').value;
+            const notes = document.getElementById('bookNotes').value || 'None';
 
-    // 3. Format the WhatsApp message nicely
-    const message = `*New Consultation Booking - Tech19*\n\n` +
-                    `*Name:* ${name}\n` +
-                    `*Email:* ${email}\n` +
-                    `*Phone:* ${phone}\n` +
-                    `*Preferred Date:* ${date}\n` +
-                    `*Service:* ${service}\n` +
-                    `*Notes:* ${notes}`;
+            const message = `*New Consultation Booking - Tech19*\n\n` +
+                                  `*Name:* ${name}\n` +
+                                  `*Email:* ${email}\n` +
+                                  `*Phone:* ${phone}\n` +
+                                  `*Preferred Date:* ${date}\n` +
+                                  `*Service:* ${service}\n` +
+                                  `*Notes:* ${notes}`;
 
-    // 4. Encode the message for a URL and open WhatsApp
-    const whatsappNumber = '27628270432';
-const whatsappURL = 'https://wa.me' + whatsappNumber + '?text=' + encodeURIComponent(message);
+            const whatsappNumber = '27628270432';
 
-window.location.href = whatsappURL;
+            const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 
-    // 5. Optional: Close the modal after sending (use your actual close function name)
-    if (typeof closeModal === 'function') {
-        closeModal();
-    }
-}
+            window.location.href = whatsappURL;
 
+            if (typeof closeModal === 'function') {
+                      closeModal();
+            }
+      }
+      
 
         
         function getServiceDetailContent(service) {
